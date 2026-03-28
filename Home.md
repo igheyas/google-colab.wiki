@@ -1,1 +1,1 @@
-[how to add a cell]()
+[how to add a cell](https://github.com/igheyas/google-colab/wiki/How-to-add-a-new-cell)
