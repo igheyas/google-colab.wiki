@@ -176,3 +176,39 @@ public_url = public_tunnel.public_url
 print("Smart Data Cleaner URL:")
 print(public_url)
 ```
+
+<img width="1482" height="796" alt="image" src="https://github.com/user-attachments/assets/d487f47d-b873-444e-99f7-f2ab61a8ee41" />
+
+```python
+import urllib.request
+
+with urllib.request.urlopen(
+    "http://127.0.0.1:8502/_stcore/health",
+    timeout=5
+) as response:
+    print("Local Streamlit status:", response.status)
+    print("Health response:", response.read().decode())
+```
+
+<img width="1170" height="636" alt="image" src="https://github.com/user-attachments/assets/cc1db9fb-6379-4d8b-b9cd-673b66a91a4c" />
+
+```python
+from pyngrok import ngrok
+import subprocess
+
+ngrok.kill()
+
+subprocess.run(
+    ["pkill", "-f", "streamlit"],
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL
+)
+
+subprocess.run(
+    ["fuser", "-k", "8502/tcp"],
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL
+)
+
+print("ngrok tunnel closed and Streamlit stopped.")
+```
