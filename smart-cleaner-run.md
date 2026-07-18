@@ -53,3 +53,83 @@ print("Ports 8501 and 8502 were checked and freed.")
 ```
 
 <img width="1226" height="194" alt="image" src="https://github.com/user-attachments/assets/07db1a9e-b95b-40f7-b1a5-9ee4d956b1e0" />
+
+<img width="1550" height="188" alt="image" src="https://github.com/user-attachments/assets/66ee0291-6219-4339-96c9-3a4924387fc2" />
+
+<img width="1706" height="400" alt="image" src="https://github.com/user-attachments/assets/2de78251-518f-44f4-ba92-6f36ead7f6e9" />
+
+```python
+import os
+import subprocess
+
+log_file = "/content/streamlit.log"
+
+# Remove the previous log so we cannot accidentally read an old result.
+if os.path.exists(log_file):
+    os.remove(log_file)
+
+command = [
+    "streamlit",
+    "run",
+    "/content/app.py",
+    "--server.address", "0.0.0.0",
+    "--server.port", "8502",
+    "--server.headless", "true",
+    "--browser.gatherUsageStats", "false"
+]
+
+with open(log_file, "w") as log:
+    streamlit_process = subprocess.Popen(
+        command,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        start_new_session=True
+    )
+
+print("Streamlit launch command submitted.")
+print("Process ID:", streamlit_process.pid)
+print("Port: 8502")
+```
+<img width="1654" height="346" alt="image" src="https://github.com/user-attachments/assets/f764cc26-c6e0-4234-8323-b80dc7a9f709" />
+
+```python
+import time
+import urllib.request
+import os
+
+health_url = "http://127.0.0.1:8502/_stcore/health"
+started = False
+last_error = None
+
+for attempt in range(30):
+    try:
+        with urllib.request.urlopen(health_url, timeout=2) as response:
+            body = response.read().decode("utf-8", errors="replace")
+
+        if response.status == 200:
+            started = True
+            print("Streamlit health response:", body)
+            break
+
+    except Exception as exc:
+        last_error = exc
+        time.sleep(1)
+
+if not started:
+    print("\n----- streamlit.log -----")
+
+    if os.path.exists("/content/streamlit.log"):
+        with open("/content/streamlit.log", "r", errors="replace") as file:
+            print(file.read())
+    else:
+        print("streamlit.log was not created.")
+
+    raise RuntimeError(
+        f"Streamlit did not become healthy on port 8502. "
+        f"Last connection error: {last_error}"
+    )
+
+print("\nStreamlit started successfully and is listening on port 8502.")
+
+```
+<img width="1440" height="484" alt="image" src="https://github.com/user-attachments/assets/e1340d3c-9b62-4719-b4a0-5ea206180e57" />
