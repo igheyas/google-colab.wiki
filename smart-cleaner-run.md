@@ -139,3 +139,23 @@ with open("/content/streamlit.log", "r", errors="replace") as file:
     print(file.read())
 ```
 <img width="1934" height="696" alt="image" src="https://github.com/user-attachments/assets/593b7158-feac-4576-8285-9de75542a477" />
+
+```python
+from google.colab import userdata
+from pyngrok import ngrok
+
+token = userdata.get("NGROK_TOKEN")
+
+if not token:
+    raise ValueError(
+        "NGROK_TOKEN was not found in Colab Secrets. "
+        "Add it using the key icon in the left sidebar."
+    )
+
+ngrok.set_auth_token(token)
+
+print("ngrok authenticated successfully.")
+
+```
+
+<img width="1568" height="358" alt="image" src="https://github.com/user-attachments/assets/3fe7bce9-29ec-4000-adde-3c56d01bc88d" />
