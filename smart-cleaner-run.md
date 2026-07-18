@@ -159,3 +159,20 @@ print("ngrok authenticated successfully.")
 ```
 
 <img width="1568" height="358" alt="image" src="https://github.com/user-attachments/assets/3fe7bce9-29ec-4000-adde-3c56d01bc88d" />
+
+```python
+from pyngrok import ngrok
+
+# Close tunnels created previously in this runtime.
+ngrok.kill()
+
+public_tunnel = ngrok.connect(
+    addr=8502,
+    proto="http"
+)
+
+public_url = public_tunnel.public_url
+
+print("Smart Data Cleaner URL:")
+print(public_url)
+```
