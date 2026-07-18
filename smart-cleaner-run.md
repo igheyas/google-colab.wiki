@@ -133,3 +133,9 @@ print("\nStreamlit started successfully and is listening on port 8502.")
 
 ```
 <img width="1440" height="484" alt="image" src="https://github.com/user-attachments/assets/e1340d3c-9b62-4719-b4a0-5ea206180e57" />
+
+```python
+with open("/content/streamlit.log", "r", errors="replace") as file:
+    print(file.read())
+```
+<img width="1934" height="696" alt="image" src="https://github.com/user-attachments/assets/593b7158-feac-4576-8285-9de75542a477" />
